@@ -1,0 +1,10 @@
+# Built binaries
+bin/
+
+# Vendored third-party assets/repos (fetch with `make setup`)
+vendor/
+
+# OS & editor artifacts
+.DS_Store
+*.o
+*.swp
