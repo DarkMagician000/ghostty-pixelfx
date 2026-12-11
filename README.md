@@ -1,102 +1,102 @@
 # Ghostty PixelFX ⚡
 
-Bộ **shader pixel art chạy trực tiếp trên GPU** và **nhân vật anime tương tác (Zenitsu — Hơi Thở Của Sấm Sét)** cho terminal [Ghostty](https://ghostty.org) (macOS Metal), kèm trình quản lý & phát animation native bằng C11 chạy mượt trên **cả Ghostty lẫn Kitty**.
+Ultra-lightweight **GPU pixel-art animations & interactive anime character shaders** (featuring **Zenitsu Agatsuma — Thunder Breathing**) for the [Ghostty](https://ghostty.org) terminal on macOS Metal, bundled with a zero-dependency C11 CLI switcher and native animation player that works in **both Ghostty and Kitty**.
 
-Lấy cảm hứng và biên dịch hiệu ứng từ [`patch-gg/pixelfx`](https://github.com/patch-gg/pixelfx).
-
----
-
-## Tính năng nổi bật
-
-* **Siêu nhẹ, 0% CPU nền, không chạy JS lúc dùng:** Các hiệu ứng pixel art chỉ chạy 1 lần lúc build để nén thành shader GLSL dùng `uvec4` switch (không mảng hằng lớn, tương thích tuyệt đối Apple Silicon Metal) kèm early-exit ~95–97% màn hình.
-* **Tự động né chữ (`iBackgroundColor`):** Mưa, mây bão, sét, gió anime và nhân vật đều tự giảm độ đục khi gặp vùng chữ, giúp code luôn sắc nét 100%.
-* **Zenitsu Agatsuma tương tác trực tiếp với terminal:**
-  * Mở Ghostty lên là vào ngay **thế tụ Hơi Thở Sấm Sét** với **thanh Nhật Luân Kiếm dài** phát tia sét vàng-xanh.
-  * Bấm **`Enter`** để tung **Thức Thứ Nhất — Phích Lịch Nhất Thiểm** (lướt ngang tốc độ sấm sét, 3 dư ảnh vàng, đường kiếm khí dài và tia sét quấn quanh).
-  * Có tùy chọn bật xoay vòng đủ **5 chiêu thức Hơi Thở Sấm Sét** (*Phích Lịch Nhất Thiểm*, *Bát Liên*, *Đạo Hồn*, *Điện Oanh Lôi Oanh*, *Hỏa Lôi Thần*).
-* **Bão pixel điện ảnh + Gió anime thoảng nhẹ:** Tầng mây Bayer-dithered có chớp ngầm trong mây, sét phân nhánh giáng từ mây xuống sàn, mưa 3 lớp lóe sáng theo chớp, vũng nước bắn sóng ở mép đáy và dải gió xoáy anime thỉnh thoảng lướt qua.
-* **CLI native C11 chỉ ~35 KB (`bin/pixelfx-term`):** Khởi chạy <2ms, chuyển preset Ghostty bằng 1 lệnh và phát file `.pfx` trực tiếp trên **cả Ghostty & Kitty**.
+Inspired by and compiled from [`patch-gg/pixelfx`](https://github.com/patch-gg/pixelfx).
 
 ---
 
-## Video Demo (60 FPS HD)
+## Highlights
 
-Các video được render trực tiếp từ chính các file `.glsl` trong repo này trên GPU Apple Silicon:
-
-* [`demo/zenitsu-demo.mp4`](demo/zenitsu-demo.mp4) — Zenitsu kiếm dài + 5 chiêu Hơi Thở Sấm Sét + bão đêm & gió anime
-* [`demo/storm-demo.mp4`](demo/storm-demo.mp4) — Preset `storm` (Plasma Ball) & `tesla` (Tesla Coil) + sét giáng & gió anime
-* [`demo/ghostty-pixelfx-demo.mp4`](demo/ghostty-pixelfx-demo.mp4) — Tổng hợp 5 preset (`cozy`, `storm`, `arcane`, `cyber`, `ghost`)
+* **Zero background CPU / Zero runtime JS:** Procedural pixel effects are baked once at build time into zero-array `uvec4` switch GLSL fragment shaders (100% Apple Silicon Metal safe) with ~95–97% early-exit bounding boxes.
+* **Text-safe compositing (`iBackgroundColor`):** Rain, storm clouds, lightning, anime wind, and corner sprites automatically yield to foreground text so your code always stays razor-sharp.
+* **Interactive Zenitsu Agatsuma (Thunder Breathing):**
+  * Launches straight into a crouched **Thunder Breathing** ready stance wielding a **long glowing Nichirin katana** crackling with gold-cyan lightning.
+  * Press **`Enter`** to unleash **First Form: Thunderclap and Flash** (supersonic horizontal dash, 3 golden afterimages, razor-sharp golden slash beam, and twisting lightning arcs).
+  * Optional `--all-forms` build cycles across all **5 Thunder Breathing forms** (*Thunderclap & Flash*, *Eightfold*, *Rice Spirit*, *Rumble & Flash*, *Flaming Thunder God*).
+* **Cinematic Pixel Storm + Gentle Anime Breeze:** Churning Bayer-dithered storm clouds with internal sheet lightning, forked sky-to-floor lightning bolts, flash-lit 3-layer parallax rain, puddle ripples & crown splashes, and an occasional sweeping anime spiral wind ribbon.
+* **~35 KB Native C11 CLI & Player (`bin/pixelfx-term`):** Sub-2ms startup, one-command Ghostty preset switching, and direct `.pfx` animation playback in **both Ghostty and Kitty**.
 
 ---
 
-## 1. Yêu cầu hệ thống
+## Demo Videos (60 FPS HD)
 
-* **Bắt buộc để dùng ngay các shader có sẵn:**
+Pre-rendered 60 FPS HD demos executing the exact unmodified `.glsl` shaders from this repository on Apple Silicon GPU:
+
+* [`demo/zenitsu-demo.mp4`](demo/zenitsu-demo.mp4) — Zenitsu Long Nichirin Katana + 5 Thunder Breathing Forms + Storm & Anime Breeze
+* [`demo/storm-demo.mp4`](demo/storm-demo.mp4) — `storm` (Plasma Ball) & `tesla` (Tesla Coil) + Forked Lightning & Gentle Anime Wind
+* [`demo/ghostty-pixelfx-demo.mp4`](demo/ghostty-pixelfx-demo.mp4) — Multi-preset showcase (`cozy`, `storm`, `arcane`, `cyber`, `ghost`)
+
+---
+
+## 1. Prerequisites
+
+* **Required to use the pre-built shaders:**
   * **macOS** + **Ghostty 1.4.0+** (Metal renderer).
-  * Trình biên dịch C (`clang`/`cc` và `make` — có sẵn khi cài `xcode-select --install`).
-* **Tùy chọn** *(chỉ cần nếu bạn muốn tự bake thêm shader mới từ 244 hiệu ứng hoặc chỉnh lại sprite)*:
+  * C compiler & `make` (`xcode-select --install`).
+* **Optional** *(only needed if you want to bake additional effects from the 244 `patch-gg/pixelfx` library or rebuild character sprites)*:
   * **Node.js ≥ 18** (`tools/bake-shader.mjs`, `tools/bake-character.mjs`).
-  * **`ffmpeg` & `ffprobe`** (chỉ cần khi bake lại sprite nhân vật từ ảnh PNG/WebP).
+  * **`ffmpeg` & `ffprobe`** (only required when baking character sprite sheets from PNG/WebP).
 
 ---
 
-## 2. Cài đặt & Chạy nhanh (30 giây)
+## 2. Quick Start (30 Seconds)
 
 ```bash
-# Bước 1: Clone repo
+# 1. Clone the repository
 git clone https://github.com/DarkMagician000/ghostty-pixelfx.git
 cd ghostty-pixelfx
 
-# Bước 2: Biên dịch CLI native (~35 KB)
+# 2. Build the native C11 CLI (~35 KB)
 make
 
-# Bước 3: Kích hoạt preset Zenitsu làm mặc định cho Ghostty
+# 3. Activate the default Zenitsu preset for Ghostty
 ./bin/pixelfx-term use zenitsu
 ```
 
-Sau bước 3:
-* Nếu **Ghostty đang mở**, bấm **`Cmd + Shift + ,`** để reload ngay lập tức.
-* Từ giờ trở đi, **mỗi khi mở Ghostty bình thường** (từ Dock / Spotlight / Applications), terminal sẽ tự động nạp sẵn preset bạn đã chọn.
+After step 3:
+* If **Ghostty is already open**, press **`Cmd + Shift + ,`** to hot-reload immediately.
+* From now on, **every normal Ghostty launch** (from Dock, Spotlight, or Applications) automatically loads your active preset.
 
-> **Mẹo dùng ở mọi thư mục:** Bạn có thể tạo symlink vào PATH để gõ `pixelfx-term` ở bất cứ đâu:
+> **Optional global command:** Symlink the binary into your `PATH` so you can run `pixelfx-term` from any directory:
 > ```bash
 > sudo ln -sf "$(pwd)/bin/pixelfx-term" /usr/local/bin/pixelfx-term
 > ```
 
 ---
 
-## 3. Hướng dẫn sử dụng hằng ngày
+## 3. Everyday Usage
 
-### 3.1. Xem danh sách preset, shader lẻ và asset
+### 3.1. List all presets, stackable shaders, and playable assets
 
 ```bash
 ./bin/pixelfx-term list
 ```
 
-### 3.2. Đổi preset nhanh (Combo có sẵn)
+### 3.2. Switch presets in one command
 
-Chạy lệnh rồi bấm **`Cmd + Shift + ,`** trong Ghostty để thấy hiệu ứng đổi tức thì:
+Run any command below, then press **`Cmd + Shift + ,`** inside Ghostty to hot-reload:
 
-| Lệnh | Hiệu ứng |
+| Command | Effect |
 | :--- | :--- |
-| `./bin/pixelfx-term use zenitsu` | **Mặc định đề xuất:** Mây bão + Gió anime + Zenitsu (kiếm dài & Thức Thứ Nhất khi bấm Enter) + Sét con trỏ vàng |
-| `./bin/pixelfx-term use zenitsu-calm` | Chỉ Zenitsu + Sét con trỏ vàng (không mưa bão) |
-| `./bin/pixelfx-term use storm` | Mây bão + Sét giáng phân nhánh + Gió anime + Plasma Ball + Sét con trỏ xanh |
-| `./bin/pixelfx-term use tesla` | Mây bão + Sét giáng + Gió anime + Cuộn Tesla + Sét con trỏ xanh |
-| `./bin/pixelfx-term use cozy` | Lửa trại Campfire góc dưới-phải + Dải lửa & tàn tro con trỏ |
-| `./bin/pixelfx-term use arcane` | Cổng phép xoáy tím + Vòng kim cương & đốm sáng con trỏ |
-| `./bin/pixelfx-term use cyber` | Lõi năng lượng neon + Dư ảnh scanline cyan/magenta |
-| `./bin/pixelfx-term use ghost` | Bé ma pixel + Đom đóm nền + Tia phép con trỏ |
-| `./bin/pixelfx-term use frost` | Tinh thể băng xoay + Tia sét điện con trỏ |
-| `./bin/pixelfx-term use void` | Hố đen xoay + Tia phép con trỏ |
-| `./bin/pixelfx-term use candle` | Nến ấm + Đom đóm nền + Tàn lửa con trỏ |
-| `./bin/pixelfx-term use slime` | Slime nhảy + Glitch cyber con trỏ |
-| `./bin/pixelfx-term use rain` | Mưa đêm nhẹ + Tia sét con trỏ (không có nhân vật/vật thể góc) |
-| `./bin/pixelfx-term use minimal` | Siêu tối giản: chỉ tia lửa theo con trỏ |
+| `./bin/pixelfx-term use zenitsu` | **Recommended default:** Storm Clouds + Gentle Anime Breeze + Zenitsu (Long Katana & First Form on Enter) + Golden Bolt Cursor |
+| `./bin/pixelfx-term use zenitsu-calm` | Zenitsu + Golden Bolt Cursor only (no storm/rain) |
+| `./bin/pixelfx-term use storm` | Storm Clouds + Forked Lightning + Anime Breeze + Plasma Ball + Electric Cursor |
+| `./bin/pixelfx-term use tesla` | Storm Clouds + Forked Lightning + Anime Breeze + Copper Tesla Coil + Electric Cursor |
+| `./bin/pixelfx-term use cozy` | Crackling Campfire + Fire Ember Cursor |
+| `./bin/pixelfx-term use arcane` | Swirling Arcane Portal + Arcane Starburst Cursor |
+| `./bin/pixelfx-term use cyber` | Neon Energy Core + Cyan/Magenta Scanline Glitch Cursor |
+| `./bin/pixelfx-term use ghost` | Pixel Ghost Buddy + Drifting Fireflies + Arcane Cursor |
+| `./bin/pixelfx-term use frost` | Spinning Ice Crystal + Electric Cursor |
+| `./bin/pixelfx-term use void` | Spinning Black Hole + Arcane Cursor |
+| `./bin/pixelfx-term use candle` | Cozy Wax Candle + Drifting Fireflies + Fire Ember Cursor |
+| `./bin/pixelfx-term use slime` | Hopping Slime Buddy + Cyber Glitch Cursor |
+| `./bin/pixelfx-term use rain` | Subtle Night Rain + Electric Cursor (no corner sprite) |
+| `./bin/pixelfx-term use minimal` | Minimalist Fire Ember Cursor only |
 
-### 3.3. Tự ghép (stack) nhiều shader lẻ theo ý thích
+### 3.3. Stack individual shaders freely
 
-Ghostty hỗ trợ chạy nối tiếp nhiều shader theo đúng thứ tự bạn truyền vào (nên đặt shader nền trước, nhân vật/vật thể ở giữa, con trỏ sau cùng):
+Ghostty executes stacked shaders in order (recommended order: ambient background → corner sprite/character → cursor VFX):
 
 ```bash
 ./bin/pixelfx-term use ambient-fireflies spirit-flame cursor-arcane
@@ -104,139 +104,139 @@ Ghostty hỗ trợ chạy nối tiếp nhiều shader theo đúng thứ tự b�
 ./bin/pixelfx-term use ambient-storm black-hole cursor-lightning
 ```
 
-### 3.4. Chế độ animation, kiểm tra trạng thái & tắt shader
+### 3.4. Animation loop mode, status check, and clean disable
 
 ```bash
-# Kiểm tra shader đang bật trong file config của Ghostty
+# Show currently active Ghostty shaders
 ./bin/pixelfx-term status
 
-# Chỉnh chế độ vòng lặp animation (mặc định: true = chỉ chạy khi cửa sổ đang focus)
-./bin/pixelfx-term use zenitsu --anim true     # Tối ưu pin & GPU (khuyên dùng)
-./bin/pixelfx-term use zenitsu --anim always   # Chạy liên tục cả khi không focus cửa sổ
-./bin/pixelfx-term use zenitsu --anim false    # Chỉ vẽ lại khi có chữ mới
+# Configure Ghostty's custom-shader-animation setting
+./bin/pixelfx-term use zenitsu --anim true     # Animate only while focused (recommended, battery-friendly)
+./bin/pixelfx-term use zenitsu --anim always   # Keep animating even when unfocused
+./bin/pixelfx-term use zenitsu --anim false    # Re-render only when terminal content updates
 
-# Chỉ định file config Ghostty thủ công (nếu bạn lưu config ở đường dẫn riêng)
+# Target a custom Ghostty config file path
 ./bin/pixelfx-term --config ~/.config/ghostty/config use zenitsu
 
-# Tắt sạch toàn bộ shader (giữ nguyên 100% các cấu hình Ghostty khác của bạn)
+# Cleanly disable all Ghostty PixelFX shaders without touching your other settings
 ./bin/pixelfx-term off
 ```
 
-> `pixelfx-term` chỉ ghi trong khối đánh dấu `# >>> pixelfx-ghostty >>> ... # <<< pixelfx-ghostty <<<`, **không bao giờ ghi đè** font, theme hay phím tắt sẵn có của bạn.
+> `pixelfx-term` only writes inside a dedicated `# >>> pixelfx-ghostty >>> ... # <<< pixelfx-ghostty <<<` block, leaving all of your existing Ghostty fonts, themes, and keybinds untouched.
 
 ---
 
-## 4. Tương tác với Zenitsu & Tùy chỉnh chiêu thức
+## 4. Interacting with Zenitsu & Customizing Forms
 
-Khi dùng preset `zenitsu` hoặc `zenitsu-calm`:
-* **Trạng thái mặc định & đang gõ phím:** Zenitsu luôn ở thế tụ Hơi Thở Sấm Sét với **thanh Nhật Luân Kiếm dài** phát tia điện vàng-xanh.
-* **Khi bấm `Enter`** *(xuống dòng mới hoặc cuộn dòng cuối về đầu prompt)*: Zenitsu lập tức tung **Thức Thứ Nhất — Phích Lịch Nhất Thiểm** (lướt ngang + 3 dư ảnh vàng + luồng kiếm khí dài quấn sét).
+With `zenitsu` or `zenitsu-calm` active:
+* **Ready / Typing state:** Zenitsu holds his crouched **Thunder Breathing** battle stance with a **long glowing Nichirin katana** crackling with gold-cyan sparks.
+* **Pressing `Enter`** *(new line or scrolling back to prompt at the bottom row)*: Zenitsu unleashes **First Form: Thunderclap and Flash** — dashing horizontally across the lower terminal with 3 golden afterimages, a long razor-sharp golden slash beam, and twisting lightning arcs.
 
-### Bật xoay vòng cả 5 chiêu thức Hơi Thở Sấm Sét
+### Optional: Cycle through all 5 Thunder Breathing forms
 
-Nếu muốn mỗi lần bấm `Enter` xoay vòng lần lượt cả 5 chiêu (*Phích Lịch Nhất Thiểm*, *Bát Liên*, *Đạo Hồn*, *Điện Oanh Lôi Oanh*, *Hỏa Lôi Thần*):
+To cycle through all 5 forms (*Thunderclap & Flash*, *Eightfold*, *Rice Spirit*, *Rumble & Flash*, *Flaming Thunder God*) on every `Enter`:
 
 ```bash
-# 1. Tải sprite gốc Zenitsu (chỉ cần 1 lần, dùng cá nhân phi thương mại)
+# 1. Fetch the source Zenitsu sprite sheet (one-time, personal non-commercial use)
 mkdir -p vendor/zenitsu
 curl -sL https://raw.githubusercontent.com/legeling/awesome-codex-pet/main/pets/zenitsu-agatsuma--wangfan002/spritesheet.webp \
   -o vendor/zenitsu/spritesheet.webp
 
-# 2. Bake bản đủ 5 chiêu thức (cần Node.js + ffmpeg)
+# 2. Bake the 5-form variant (requires Node.js + ffmpeg)
 make zenitsu-all
 
-# Hoặc quay lại bản mặc định chỉ dùng Thức Thứ Nhất:
+# Or switch back to First Form only:
 make zenitsu
 ```
 
-Sau đó bấm **`Cmd + Shift + ,`** trong Ghostty để áp dụng.
+Then press **`Cmd + Shift + ,`** in Ghostty to reload.
 
 ---
 
-## 5. Phát Pixel Art trực tiếp trong Ghostty & Kitty (`play`)
+## 5. Native Terminal Pixel-Art Player (Ghostty & Kitty)
 
-Binary `bin/pixelfx-term` đọc trực tiếp file nhị phân `.pfx` (5–27 KB) không cần Node/Python, chạy được trên **cả Ghostty lẫn Kitty**:
+`bin/pixelfx-term play` reads compact `.pfx` binary assets (4.8–27 KB) directly in C with zero Node/Python runtime and works in **both Ghostty and Kitty**:
 
 ```bash
-# Chế độ Unicode Half-Block TrueColor (chạy trên mọi terminal hỗ trợ 24-bit color)
+# Unicode Half-Block 24-bit TrueColor mode (works in any TrueColor terminal)
 ./bin/pixelfx-term play campfire
 ./bin/pixelfx-term play zenitsu --fps 10
 
-# Chế độ Kitty Graphics Protocol siêu nét 1:1 (hỗ trợ cả Ghostty & Kitty)
+# Native Kitty Graphics Protocol mode (crisp 1:1 pixels in both Ghostty and Kitty)
 ./bin/pixelfx-term play zenitsu --kitty --scale 4
 ./bin/pixelfx-term play ghost --kitty --scale 4 --loops 3
 ```
 
-Nhấn **`Ctrl + C`** để dừng (con trỏ và màu terminal tự khôi phục sạch sẽ).
+Press **`Ctrl + C`** to exit cleanly (cursor visibility and colors are restored automatically).
 
 ---
 
-## 6. Tự biên dịch thêm từ 244 hiệu ứng `patch-gg/pixelfx` (`bake`)
+## 6. Bake Any of the 244 `patch-gg/pixelfx` Effects
 
-Bạn có thể biến **bất kỳ hiệu ứng nào trong 244 hiệu ứng** của `patch-gg/pixelfx` thành shader GPU `.glsl` + file `.pfx` mới:
+Compile any effect from [`patch-gg/pixelfx`](https://github.com/patch-gg/pixelfx) into a new Ghostty GPU shader (`.glsl`) and native player asset (`.pfx`):
 
 ```bash
-# Bước 1: Clone thư viện patch-gg/pixelfx vào vendor/pixelfx (1 lần duy nhất)
+# 1. Shallow-clone patch-gg/pixelfx into vendor/pixelfx (one-time)
 make setup
 
-# Bước 2: Xem danh sách 244 hiệu ứng và 27 bảng màu có sẵn
+# 2. Browse all 244 effects and 27 built-in palettes
 ./bin/pixelfx-term bake --list
 ./bin/pixelfx-term bake --palettes
 
-# Bước 3: Bake hiệu ứng mới theo ý muốn
+# 3. Bake a custom shader
 ./bin/pixelfx-term bake critters/butterfly --out-name butterfly --palette cyber --scale 3
 ./bin/pixelfx-term bake fire/torch --out-name torch --pos bl --scale 3
 ./bin/pixelfx-term bake melee/sword-slash --out-name cursor-slash --mode cursor --scale 2
 
-# Bước 4: Kích hoạt ngay shader vừa bake
+# 4. Activate it immediately
 ./bin/pixelfx-term use ambient-fireflies butterfly cursor-cyber
 ```
 
-### Các tùy chọn hay dùng của `bake`:
-* `--out-name <tên>`: tên file output trong `shaders/<tên>.glsl` và `assets/<tên>.pfx`
-* `--mode <corner|cursor|center>`: đặt ở góc màn hình, bung tại con trỏ khi gõ, hoặc giữa màn hình
-* `--pos <br|bl|tr|tl>`: chọn góc (`br` dưới-phải, `bl` dưới-trái, `tr` trên-phải, `tl` trên-trái)
-* `--scale <N>`: độ phóng đại pixel (mặc định `3`, màn Retina có thể tăng `4` cho to hơn)
-* `--palette <tên>`: đổi bảng màu (`fire`, `ice`, `electric`, `volt`, `arcane`, `cyber`, `neon`, `matrix`, `shadow`, `holy`...)
-* `--glow <0..1>` / `--alpha <0..1>`: chỉnh độ sáng hào quang và độ mờ
-* `--margin-x <px>` / `--margin-y <px>`: chỉnh khoảng cách so với mép cửa sổ
+### Common `bake` flags
+* `--out-name <name>`: output slug (`shaders/<name>.glsl` and `assets/<name>.pfx`)
+* `--mode <corner|cursor|center>`: place in a corner, trigger at the cursor on movement, or center on screen
+* `--pos <br|bl|tr|tl>`: corner anchor (`br` bottom-right, `bl` bottom-left, `tr` top-right, `tl` top-left)
+* `--scale <N>`: pixel scale factor (default `3`; try `4` on large Retina displays)
+* `--palette <name>`: recolor with any `pixelfx` ramp (`fire`, `ice`, `electric`, `volt`, `arcane`, `cyber`, `neon`, `matrix`, `shadow`, `holy`, etc.)
+* `--glow <0..1>` / `--alpha <0..1>`: tune ambient halo strength and opacity
+* `--margin-x <px>` / `--margin-y <px>`: adjust corner offset from window edges
 
 ---
 
-## 7. Xử lý sự cố thường gặp (Troubleshooting)
+## 7. Troubleshooting
 
-* **Chạy `use` xong nhưng cửa sổ Ghostty cũ chưa thay đổi:**
-  Bấm **`Cmd + Shift + ,`** trong cửa sổ Ghostty đó để hot-reload, hoặc mở cửa sổ Ghostty mới.
-* **Ghostty trên macOS đọc file config nào?**
-  Ghostty 1.3+/1.4+ trên macOS ưu tiên `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` (và cũng hỗ trợ `~/.config/ghostty/config`). `pixelfx-term` tự động dò đúng file có ưu tiên cao nhất; bạn có thể kiểm tra bằng `./bin/pixelfx-term status` hoặc `ghostty +show-config --changes-only`.
-* **Kiểm tra xem shader đã nạp sạch lỗi trên Apple Metal chưa:**
+* **Ran `use` but an existing Ghostty window didn't update:**
+  Press **`Cmd + Shift + ,`** inside that Ghostty window to hot-reload, or open a new Ghostty window.
+* **Which Ghostty config file is used on macOS?**
+  Ghostty 1.3+/1.4+ on macOS prioritizes `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` (and also supports `~/.config/ghostty/config`). `pixelfx-term` detects the highest-precedence config automatically; inspect active config anytime via `./bin/pixelfx-term status` or `ghostty +show-config --changes-only`.
+* **Verify shaders loaded cleanly on Apple Metal:**
   ```bash
   log show --predicate 'subsystem == "com.mitchellh.ghostty"' --info --last 1m --style compact | grep -i shader
   ```
-  Nếu thấy các dòng `shadertoy: loaded custom shader path=...` không kèm lỗi là shader đã chạy thành công trên Metal GPU.
-* **Muốn gỡ bỏ hoàn toàn hiệu ứng:**
+  You should see `shadertoy: loaded custom shader path=...` with zero compile errors.
+* **Completely remove shaders from Ghostty:**
   ```bash
   ./bin/pixelfx-term off
   ```
-  Sau đó bấm **`Cmd + Shift + ,`** trong Ghostty.
+  Then press **`Cmd + Shift + ,`** in Ghostty.
 
 ---
 
-## Cấu trúc thư mục
+## Repository Layout
 
 ```text
 ghostty-pixelfx/
-├── shaders/          # 24 GPU GLSL fragment shaders (đã chuẩn hóa trục Y-down cho macOS Metal)
-├── assets/           # 17 file pixel art nhị phân .pfx (4.8–27 KB) cho trình phát native
+├── shaders/          # 24 Ghostty GLSL fragment shaders (calibrated for macOS Metal Y-down)
+├── assets/           # 17 compact .pfx binary sprite animations (4.8–27 KB) for native playback
 ├── src/
-│   └── pixelfx_term.c  # Mã nguồn C11 của CLI switcher & Ghostty/Kitty animation player
+│   └── pixelfx_term.c  # Zero-dependency C11 CLI switcher & Ghostty/Kitty animation player
 ├── tools/
-│   ├── bake-shader.mjs     # Trình biên dịch patch-gg/pixelfx -> GLSL + .pfx
-│   ├── bake-character.mjs  # Trình biên dịch sprite nhân vật -> shader GPU tương tác
-│   ├── bake-pack.mjs       # Script bake lại toàn bộ pack shader mặc định
-│   ├── render-demo.m       # Trình render video demo 60 FPS HD bằng OpenGL + CoreText
-│   └── live-showcase.sh    # Script mở cửa sổ Ghostty chạy demo tương tác
-├── demo/             # Các video demo 60 FPS HD
+│   ├── bake-shader.mjs     # Compiles patch-gg/pixelfx effects -> GLSL + .pfx
+│   ├── bake-character.mjs  # Compiles character sprite sheets -> interactive GPU shaders
+│   ├── bake-pack.mjs       # Re-bakes the default curated shader pack
+│   ├── render-demo.m       # Offscreen OpenGL + CoreText 60 FPS HD demo video renderer
+│   └── live-showcase.sh    # Interactive live Ghostty showcase launcher
+├── demo/             # Pre-rendered 60 FPS HD demo videos
 ├── Makefile
 ├── LICENSE
 └── README.md
@@ -244,8 +244,8 @@ ghostty-pixelfx/
 
 ---
 
-## Nguồn tham khảo & Bản quyền (Credits & License)
+## Credits & Licensing
 
-* Mã nguồn, shader GLSL tự viết và công cụ trong repo này phát hành theo giấy phép **MIT** (xem [`LICENSE`](LICENSE)).
-* Các shader hiệu ứng VFX và file `.pfx` được biên dịch từ [`patch-gg/pixelfx`](https://github.com/patch-gg/pixelfx) (MIT License).
-* Sprite nhân vật Zenitsu Agatsuma trong `shaders/zenitsu.glsl` và `assets/zenitsu.pfx` bắt nguồn từ asset cộng đồng `zenitsu-agatsuma--wangfan002` thuộc [`legeling/awesome-codex-pet`](https://github.com/legeling/awesome-codex-pet) (tác giả `wangfan002`) — **chỉ dành cho mục đích sử dụng cá nhân, phi thương mại**. Nhân vật thuộc bản quyền của tác giả *Demon Slayer: Kimetsu no Yaiba* (Koyoharu Gotouge / Shueisha / ufotable).
+* Original code, custom GLSL shaders, and tooling in this repository are licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+* Baked VFX shaders and `.pfx` assets derive from [`patch-gg/pixelfx`](https://github.com/patch-gg/pixelfx) (MIT License).
+* The Zenitsu Agatsuma chibi sprite frames baked into `shaders/zenitsu.glsl` and `assets/zenitsu.pfx` originate from `zenitsu-agatsuma--wangfan002` in [`legeling/awesome-codex-pet`](https://github.com/legeling/awesome-codex-pet) by `wangfan002` — **personal, non-commercial fan use only**. *Demon Slayer: Kimetsu no Yaiba* and its characters belong to their respective copyright holders.
